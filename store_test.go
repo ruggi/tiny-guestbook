@@ -130,3 +130,26 @@ func TestListReturnsCopy(t *testing.T) {
 		t.Errorf("after changing the returned slice, List()[0].Name = %q, want %q", got, "Ada")
 	}
 }
+
+func TestAddAfterLineWithoutBreak(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "guestbook.jsonl")
+	data := `{"name":"Ada","message":"Hello!","time":"2026-12-19T10:00:00Z"}`
+	if err := os.WriteFile(path, []byte(data), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	s, err := Open(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	mustAdd(t, s, "Grace", "Hi!")
+	s.Close()
+
+	s, err = Open(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer s.Close()
+	if got, want := names(s.List()), []string{"Grace", "Ada"}; !slices.Equal(got, want) {
+		t.Errorf("List() names = %q, want %q", got, want)
+	}
+}

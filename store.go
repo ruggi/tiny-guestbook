@@ -30,7 +30,9 @@ type Store struct {
 // Open loads the entries from the file at path, creating the file if it does
 // not exist, and keeps it open for appending. Blank lines are skipped. A line
 // that is not a valid entry makes Open fail with an error that starts with the
-// path and the line number, such as "guestbook.jsonl:3: ...".
+// path and the line number, such as "guestbook.jsonl:3: ...". If the file
+// does not end with a line break, Open adds one, so that the next entry starts
+// on a line of its own.
 func Open(path string) (_ *Store, err error) {
 	f, err := os.OpenFile(path, os.O_RDWR|os.O_APPEND|os.O_CREATE, 0o644)
 	if err != nil {
@@ -55,6 +57,11 @@ func Open(path string) (_ *Store, err error) {
 			return nil, fmt.Errorf("%s:%d: %w", path, i+1, err)
 		}
 		entries = append(entries, e)
+	}
+	if len(data) > 0 && data[len(data)-1] != '\n' {
+		if _, err := f.Write([]byte("\n")); err != nil {
+			return nil, err
+		}
 	}
 	return &Store{file: f, entries: entries}, nil
 }
