@@ -10,6 +10,7 @@
   input, textarea, button { font: inherit; }
   textarea { min-height: 6rem; }
   button { justify-self: start; }
+  .error { color: #b00020; }
   ol { list-style: none; padding: 0; }
   li { border-top: 1px solid #ddd; padding: 0.75rem 0; }
   .time { color: #666; font-size: 0.875rem; }
@@ -18,11 +19,12 @@
 </head>
 <body>
 <h1>Guestbook</h1>
+{{if .Error}}<p class="error" role="alert">{{.Error}}</p>{{end}}
 <form method="post" action="/entries">
   <label for="name">Name</label>
-  <input id="name" name="name" maxlength="50" required>
+  <input id="name" name="name" maxlength="50" required value="{{.Name}}">
   <label for="message">Message</label>
-  <textarea id="message" name="message" maxlength="500" required></textarea>
+  <textarea id="message" name="message" maxlength="500" required>{{.Message}}</textarea>
   <button>Sign the guestbook</button>
 </form>
 {{with .Entries}}
