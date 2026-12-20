@@ -37,7 +37,7 @@ func TestGetEmptyPage(t *testing.T) {
 		t.Errorf("GET / = %d, want 200", rec.Code)
 	}
 	body := rec.Body.String()
-	for _, want := range []string{`<form method="post" action="/entries">`, `name="name"`, `name="message"`, "No entries yet."} {
+	for _, want := range []string{`method="post"`, `action="/entries"`, `name="name"`, `name="message"`, "No entries yet."} {
 		if !strings.Contains(body, want) {
 			t.Errorf("GET / does not contain %q", want)
 		}

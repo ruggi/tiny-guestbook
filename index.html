@@ -4,35 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Guestbook</title>
-<style>
-  body { font-family: system-ui, sans-serif; line-height: 1.5; max-width: 40rem; margin: 2rem auto; padding: 0 1rem; }
-  form { display: grid; gap: 0.5rem; margin-bottom: 2rem; }
-  input, textarea, button { font: inherit; }
-  textarea { min-height: 6rem; }
-  button { justify-self: start; }
-  .error { color: #b00020; }
-  ol { list-style: none; padding: 0; }
-  li { border-top: 1px solid #ddd; padding: 0.75rem 0; }
-  .time { color: #666; font-size: 0.875rem; }
-  .message { white-space: pre-wrap; margin: 0.25rem 0 0; }
-</style>
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5"></script>
 </head>
-<body>
-<h1>Guestbook</h1>
-{{if .Error}}<p class="error" role="alert">{{.Error}}</p>{{end}}
-<form method="post" action="/entries">
+<body class="mx-auto my-8 max-w-2xl px-4">
+<h1 class="my-5 text-3xl font-bold">Guestbook</h1>
+{{if .Error}}<p class="my-4 text-red-700" role="alert">{{.Error}}</p>{{end}}
+<form method="post" action="/entries" class="mb-8 grid gap-2">
   <label for="name">Name</label>
-  <input id="name" name="name" maxlength="50" required value="{{.Name}}">
+  <input id="name" name="name" maxlength="50" required value="{{.Name}}" class="rounded border border-gray-400 px-2 py-1">
   <label for="message">Message</label>
-  <textarea id="message" name="message" maxlength="500" required>{{.Message}}</textarea>
-  <button>Sign the guestbook</button>
+  <textarea id="message" name="message" maxlength="500" required class="min-h-24 rounded border border-gray-400 px-2 py-1">{{.Message}}</textarea>
+  <button class="justify-self-start rounded border border-gray-400 bg-gray-100 px-3 py-1 hover:bg-gray-200">Sign the guestbook</button>
 </form>
 {{with .Entries}}
 <ol>
 {{- range .}}
-  <li>
-    <strong>{{.Name}}</strong> <span class="time">{{.Time.UTC.Format "2006-01-02 15:04 UTC"}}</span>
-    <p class="message">{{.Message}}</p>
+  <li class="border-t border-gray-300 py-3">
+    <strong>{{.Name}}</strong> <span class="text-sm text-gray-500">{{.Time.UTC.Format "2006-01-02 15:04 UTC"}}</span>
+    <p class="mt-1 whitespace-pre-wrap">{{.Message}}</p>
   </li>
 {{- end}}
 </ol>
